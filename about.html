@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Data Quality — IE NYC</title>
+<meta name="description" content="Data-quality dashboard for the IE NYC synthetic retail dataset: initial issues, corrections, unresolved issues and change over time, read live from the GOLD layer in Supabase.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ui.css?v=r2">
+<style>
+.controls2{display:flex;align-items:center;gap:10px}
+.controls2 label{font-size:12px;font-weight:500;color:var(--muted)}
+.controls2 select{appearance:none;-webkit-appearance:none;height:30px;border:1px solid var(--line);border-radius:8px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236b7280' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center;padding:0 28px 0 10px;font:inherit;font-size:12.5px;color:var(--ink2)}
+.fresh{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f1f2f4;color:var(--muted)}
+.badge.live{background:var(--poss);color:var(--pos)}
+.lead3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);margin-top:4px}
+.lead3>div{padding:16px 18px;border-left:1px solid var(--line)}.lead3>div:first-child{border-left:0}
+.lead3 h3{font-size:13px;font-weight:600;color:var(--ink)}
+.lead3 .big{font-size:22px;font-weight:600;letter-spacing:-.015em;margin:4px 0 2px}
+.lead3 p,.lead3 li{font-size:13px;color:var(--ink2);line-height:1.5}
+.lead3 ul{padding-left:16px;margin-top:6px}.lead3 li+li{margin-top:4px}
+.lead3 .warn{background:#fdf8ee}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);margin-top:14px}
+.stat{padding:14px 18px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}
+.stat .n{font-size:26px;font-weight:600;letter-spacing:-.02em}
+.stat .l{font-size:12.5px;font-weight:500;color:var(--ink2)}
+.stat .s{font-size:12px;color:var(--muted);margin-top:2px}
+.sec{margin-top:26px}
+.sec>h2{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.h2sub{font-size:13px;color:var(--muted);margin:3px 0 12px;max-width:820px}.h2sub b{color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-width:0}
+.panel h3{font-size:16px;font-weight:600;margin:6px 0 2px}
+.panel .d{font-size:12.5px;color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px}
+.t-issue{background:var(--negs);color:var(--neg)}.t-fix{background:var(--accs);color:var(--acc2)}.t-open{background:#fdf3e2;color:#8a5a12}.t-time{background:#f1f2f4;color:var(--ink)}.done{background:var(--poss);color:var(--pos)}
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1.3fr) 100px;gap:12px;align-items:center;font-size:13.5px}
+.row .n small{display:block;color:var(--muted);font-size:12px}
+.track{height:10px;background:#f1f2f4;border-radius:3px;position:relative;overflow:hidden}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:3px}
+.row .v{text-align:right;font-weight:600}.row .v small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.panel table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}
+.panel th,.panel td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line2);vertical-align:top}
+.panel th{font-size:12px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line)}
+.panel tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right}
+.panel td small{display:block;color:var(--muted);font-size:12px}
+.box{margin-top:8px;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.55;background:var(--panel);border:1px solid var(--line)}
+.trend{display:flex;align-items:flex-end;gap:10px;height:180px;margin-top:16px;border-bottom:1px solid var(--ink)}
+.tcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.tbar{width:100%;max-width:48px;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px}
+.tval{font-size:12px;font-weight:600;margin-bottom:4px;text-align:center}.tval small{display:block;color:var(--muted);font-weight:400;font-size:11px}
+.tlab{display:flex;gap:10px;padding-top:6px}.tlab span{flex:1;text-align:center;font-size:12px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px;background:none;border:0;padding:0}
+.err{margin-top:14px;background:var(--negs);color:var(--neg);border-radius:8px;padding:10px 14px;font-size:13.5px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.layer{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.layer h3{font-size:14px;font-weight:600;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.layer p{font-size:13px;color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.foot{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:1020px){.lead3,.grid2,.flow{grid-template-columns:1fr}.lead3>div{border-left:0;border-top:1px solid var(--line)}.lead3>div:first-child{border-top:0}}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid var(--line)}.row{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 84px}.trend{gap:4px}.tval small{display:none}}
+</style>
+</head>
+<body data-view="q">
+<a class="skip" href="#main">Skip to content</a>
+<aside class="side" aria-label="Main navigation">
+<a class="brand" href="/"><span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6"/></svg></span><span><b>Regional Revenue</b><small>Sales Operations · 2026</small></span></a>
+<nav class="tabs" aria-label="Views">
+<span class="grp">Analysis</span>
+<a href="/" id="tabO"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><em>Overview</em></a>
+<a href="/#v=a&p=7-9&ar=Northeast" id="tabA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h7M12 16h7"/></svg><em>Revenue drivers</em></a>
+<a href="/#v=b&p=7-9&ar=Northeast" id="tabB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6 6 4-4 8 8M21 11v6h-6"/></svg><em>Decline analysis</em></a>
+<a href="/#v=c&p=7-9&ar=Northeast" id="tabC"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c-.4-2.6-1.8-4.3-3.8-5"/></svg><em>Who is ordering?</em></a>
+<a href="/#v=d&p=7-9&ar=Northeast" id="tabD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><em>Order detail</em></a>
+<span class="grp">Quality &amp; planning</span>
+<a href="/about.html" id="tabQ" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><em>Data quality</em></a>
+<a href="/whatif.html" id="tabW"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M4 10V4M12 20v-8M12 8V4M20 20v-4M20 12V4M2 14h4M10 8h4M18 16h4"/></svg><em>What-if</em></a>
+</nav>
+<p class="sidefoot"><i></i>Synthetic data<br><span>1 Jan – 27 Sep 2026 · 600 orders</span></p>
+</aside>
+<div class="shell">
+<header class="topbar">
+<nav class="crumb" aria-label="Breadcrumb"><a href="/">Overview</a><span class="sep">/</span><span aria-current="page">Data quality</span></nav>
+<div class="controls2"><label for="region">Shipping region</label><select id="region"><option value="">All regions</option><option>Midwest</option><option>Northeast</option><option>South</option><option>West</option></select></div>
+</header>
+<main id="main">
+<div class="phead">
+<h1>Data quality</h1>
+<div class="status"><span class="cx">GOLD layer, Supabase · 1 Jan – 27 Sep 2026</span><span class="syn">Synthetic data</span></div>
+<div class="fresh" id="fresh" style="margin-top:8px"><span class="badge">Loading…</span></div>
+<div class="err" id="err" hidden></div>
+</div>
+<section class="lead3" aria-label="Read this first">
+<div><h3>Coverage</h3><div class="big">1 Jan – 27 Sep 2026</div><p>600 orders. September has 27 of 30 days, so Q3 covers 89 of 92 days. Totals for Q3 are not like-for-like with Q2; rates compare more fairly.</p></div>
+<div class="warn"><h3>Synthetic data</h3><div class="big">Not real customers</div><p>Generated training data (seed 20261101) for the IE NYC MSc. Use it to judge the method, not real business performance.</p></div>
+<div><h3>Limitations that affect interpretation</h3><ul><li>Unresolved issues are <b>kept and flagged</b>, not repaired, so totals stay complete.</li><li>Orders with an unknown customer stay in revenue under an UNKNOWN key.</li><li>Regional targets are not used: they cover only 11–13% of revenue.</li><li>Causes shown elsewhere are hypotheses, not proven.</li></ul></div>
+</section>
+<div class="stats" id="kpis"></div>
+<section class="sec">
+<h2>Initial issues in RAW</h2>
+<p class="h2sub">Share of records with each problem before any cleaning. Customer and product issues aren't tied to a region, so they don't change with the region filter.</p>
+<div class="panel"><span class="tag t-issue">Initial issues</span><div class="rows" id="initial"></div></div>
+</section>
+<section class="sec">
+<h2>Corrections and unresolved issues</h2>
+<p class="h2sub"><b>Corrections</b> changed stored values in SILVER (originals kept; RAW never changed). <b>Unresolved</b> issues stay in GOLD with a flag.</p>
+<div class="grid2">
+<div class="panel"><span class="tag t-fix">Corrections</span><h3>Fixed in stored data</h3><p class="d">Before = records with the problem in RAW; after = left in SILVER.</p>
+<table><thead><tr><th>Correction</th><th class="num">Before</th><th class="num">After</th><th class="num">Changed</th></tr></thead><tbody id="corr"></tbody></table>
+<details class="more"><summary>Reconciliation</summary><div class="box" id="corrnote"></div></details></div>
+<div class="panel"><span class="tag t-open">Unresolved</span><h3>Still open, kept and flagged</h3><p class="d">Not repaired. Bar = flagged ÷ records in GOLD.</p>
+<div class="rows" id="unres"></div>
+<details class="more"><summary>Metric exclusion</summary><div class="box" id="excl"></div></details></div>
+</div>
+</section>
+<section class="sec">
+<h2>Flagged orders by month</h2>
+<p class="h2sub">Share of orders with at least one quality flag (gold.kpi_region_month, month from payment date). Label = flagged / all orders.</p>
+<div class="panel"><div class="trend" id="trend"></div><div class="tlab" id="tlab"></div>
+<details class="more"><summary>Definition of “flagged”</summary><p class="note">Flagged = invalid order date, unknown customer, or at least one flagged line (negative quantity, discount outside 0–1, unknown product, duplicate copy). <span id="tsmall"></span></p></details></div>
+</section>
+<section class="sec">
+<details class="more"><summary>Pipeline and sources</summary>
+<div class="flow">
+<div class="layer"><h3>RAW <span class="tag done">Done</span></h3><p>Schema <code>raw</code>, 8 tables, 2,702 rows, all TEXT. Never changed; closed to the public API.</p></div>
+<div class="layer"><h3>SILVER <span class="tag done">Done</span></h3><p>Typed, standardised views. Only safe corrections (duplicates, region and category variants); everything else is a flag.</p></div>
+<div class="layer"><h3>GOLD <span class="tag done">Done</span></h3><p>Contract-tested views <code>fct_orders</code>, <code>fct_order_lines</code>, <code>kpi_region_month</code> that feed this page.</p></div>
+</div>
+<p class="note" id="src"></p></details>
+</section>
+<div class="foot"><span>Synthetic training data (seed 20261101). No real customers.</span><span>Supabase · Vercel</span></div>
+</main>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return Number(n).toLocaleString('en-US')};
+var usd=function(n){return '$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+var pct=function(a,b){return b?(100*a/b).toFixed(1)+'%':'–'};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var sel=$('region');
+var p=new URLSearchParams(location.search);
+if(p.get('region'))sel.value=p.get('region');
+sel.addEventListener('change',function(){var u=new URL(location.href);if(sel.value)u.searchParams.set('region',sel.value);else u.searchParams.delete('region');history.replaceState(null,'',u);load()});
+function bar(name,sub,a,b,color,unit){
+var w=b?Math.max(1.5,100*a/b):0;
+return '<div class="row"><div class="n">'+esc(name)+'<small>'+esc(sub)+'</small></div>'+
+'<div class="track" role="img" aria-label="'+esc(name)+': '+a+' of '+b+'"><div class="fill" style="width:'+Math.min(w,100)+'%;background:'+color+'"></div></div>'+
+'<div class="v">'+pct(a,b)+'<small>'+fmt(a)+' / '+fmt(b)+(unit?' '+esc(unit):'')+'</small></div></div>';
+}
+function load(){
+$('err').hidden=true;
+$('fresh').innerHTML='<span class="badge">Loading…</span>';
+var q=sel.value?('?region='+encodeURIComponent(sel.value)):'';
+fetch('/api/dq'+q,{cache:'no-store'}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||('HTTP '+r.status));return d})})
+.then(render)
+.catch(function(e){$('err').hidden=false;$('err').textContent='Could not load the data-quality summary ('+e.message+'). No numbers are shown rather than outdated ones.';$('fresh').innerHTML='<span class="badge">Not loaded</span>'});
+}
+function render(d){
+var asOf=new Date(d.data_as_of);
+$('fresh').innerHTML='<span class="badge live">Live</span><span>Data as of '+asOf.toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})+' · queried from GOLD on page load · '+esc(d.region)+'</span>';
+var t=d.totals,ini=d.initial_issues||[],cor=d.corrections||[],un=d.unresolved||[],ex=d.metric_exclusion||{};
+$('kpis').innerHTML=
+'<div class="stat"><div class="n">'+fmt(t.orders)+'</div><div class="l">Orders in GOLD</div><div class="s">'+usd(t.captured)+' captured · '+esc(d.region)+'</div></div>'+
+'<div class="stat"><div class="n">'+pct(t.flagged_orders,t.orders)+'</div><div class="l">Orders with a quality flag</div><div class="s">'+fmt(t.flagged_orders)+' of '+fmt(t.orders)+' orders</div></div>'+
+(function(){var dl=cor.filter(function(c){return c.region_specific})[0]||{changed:0,before:0};var gl=cor.filter(function(c){return !c.region_specific});
+return '<div class="stat"><div class="n">'+fmt(dl.changed)+'</div><div class="l">Duplicate lines removed in SILVER</div><div class="s">of '+fmt(dl.before)+' RAW lines · '+esc(d.region)+'. Separately, '+gl.map(function(c){return c.changed+' '+c.unit}).join(' + ')+' relabelled (whole dataset, not per region)</div></div>'})()+
+'<div class="stat"><div class="n">'+fmt(ex.excluded)+'</div><div class="l">Orders excluded from one metric</div><div class="s">of '+fmt(ex.eligible)+' captured orders · still in revenue</div></div>';
+$('initial').innerHTML=ini.map(function(i){return bar(i.issue,i.denominator_label+(i.region_specific?'':' · not region-specific'),i.affected,i.denominator,'var(--neg)','')}).join('');
+$('corr').innerHTML=cor.map(function(c){return '<tr><td>'+esc(c.correction)+'<small>'+esc(c.rule)+(c.region_specific?'':' · all regions')+'</small></td><td class="num">'+fmt(c.before)+'</td><td class="num">'+fmt(c.after)+'</td><td class="num" style="color:var(--acc);font-weight:600">'+fmt(c.changed)+' '+esc(c.unit)+'</td></tr>'}).join('');
+var dup=cor.filter(function(c){return c.measure_effect!=null})[0];
+$('corrnote').innerHTML=dup?'Removing the duplicate copies lowers order-line value by <b>'+usd(dup.measure_effect)+'</b> ('+esc(d.region)+'). Captured revenue is unchanged, because it is counted from payments (one per order).':'';
+$('unres').innerHTML=un.map(function(u){return bar(u.issue,u.treatment+(u.region_specific?'':' · not region-specific'),u.count,u.denominator,'#c58a2a',u.unit)}).join('');
+$('excl').innerHTML='<b>Metric exclusion, not a repair:</b> '+fmt(ex.excluded)+' of '+fmt(ex.eligible)+' captured orders ('+pct(ex.excluded,ex.eligible)+') are left out of <b>'+esc(ex.metric)+'</b> because their lines don\'t reconcile to the payment. They are not deleted or corrected, and their '+usd(ex.excluded_revenue)+' still counts in captured revenue.';
+var tr=d.trend||[];var max=Math.max(0.2,Math.max.apply(null,tr.map(function(x){return x.dq_exposure})));
+$('trend').innerHTML=tr.map(function(x){return '<div class="tcol"><div class="tval">'+(100*x.dq_exposure).toFixed(1)+'%<small>'+x.flagged_orders+'/'+x.orders+'</small></div><div class="tbar" style="height:'+Math.max(1,100*x.dq_exposure/max*0.75)+'%" title="'+x.month+': '+x.flagged_orders+' of '+x.orders+' orders flagged"></div></div>'}).join('');
+var mn=Math.min.apply(null,tr.map(function(x){return x.orders})),mx=Math.max.apply(null,tr.map(function(x){return x.orders}));
+$('tsmall').textContent='Months here have only '+mn+'–'+mx+' orders, so a single order can move the rate by '+(100/mx).toFixed(1)+'–'+(100/mn).toFixed(1)+' points.';
+$('tlab').innerHTML=tr.map(function(x){return '<span>'+new Date(x.month+'-01T00:00:00').toLocaleString('en-US',{month:'short'})+'</span>'}).join('');
+$('src').textContent='Source: '+d.source+'. Read through the Supabase function public.dq_dashboard via the server route /api/dq; the database key stays on the server.';
+}
+load();
+})();
+</script>
+</body>
+</html>

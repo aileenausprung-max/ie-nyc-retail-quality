@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regional Revenue Overview</title>
+<meta name="description" content="Regional revenue Jan–Sep 2026: which region gets the Q4 operations review first?">
+<meta name="theme-color" content="#ffffff">
+<!--FONTS--><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><!--/FONTS-->
+<link rel="stylesheet" href="ui.css?v=r2">
+</head>
+<body data-view="o">
+<a class="skip" href="#main">Skip to content</a>
+<aside class="side" aria-label="Main navigation">
+<a class="brand" href="#" data-go="o"><span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6"/></svg></span><span><b>Regional Revenue</b><small>Sales Operations · 2026</small></span></a>
+<nav class="tabs" aria-label="Views">
+<span class="grp">Analysis</span>
+<a href="#" id="tabO" data-go="o"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><em>Overview</em></a>
+<a href="#v=a" id="tabA" data-go="a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h7M12 16h7"/></svg><em>Revenue drivers</em></a>
+<a href="#v=b" id="tabB" data-go="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6 6 4-4 8 8M21 11v6h-6"/></svg><em>Decline analysis</em></a>
+<a href="#v=c" id="tabC" data-go="c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c-.4-2.6-1.8-4.3-3.8-5"/></svg><em>Who is ordering?</em></a>
+<a href="#v=d" id="tabD" data-go="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><em>Order detail</em></a>
+<span class="grp">Quality &amp; planning</span>
+<a href="/about.html" id="tabQ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><em>Data quality</em></a>
+<a href="/whatif.html" id="tabW"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M4 10V4M12 20v-8M12 8V4M20 20v-4M20 12V4M2 14h4M10 8h4M18 16h4"/></svg><em>What-if</em></a>
+</nav>
+<p class="sidefoot"><i></i>Synthetic data<br><span>1 Jan – 27 Sep 2026 · 600 orders</span></p>
+</aside>
+<div class="shell">
+<header class="topbar">
+<nav class="crumb" id="crumb" aria-label="Breadcrumb"><a href="#" id="crumbO" data-go="o">Overview</a><span class="sep">/</span><span id="crumbMid"></span><span aria-current="page" id="crumbHere">Overview</span></nav>
+<div class="controls" role="group" aria-label="Filters">
+<div class="fg"><span class="fl" id="lblP">Period</span><div class="seg" id="segP" role="group" aria-labelledby="lblP"><button type="button" data-p="1-9">Jan–Sep</button><button type="button" data-p="1-3">Q1</button><button type="button" data-p="4-6">Q2</button><button type="button" data-p="7-9">Q3</button><button type="button" data-p="10-12">Q4</button></div>
+<label class="msel"><span class="sr">Single month</span><select id="segM" aria-label="Single month"><option value="">Month</option><option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option></select></label></div>
+<div class="fg"><span class="fl" id="lblC">Channel</span><div class="seg" id="segC" role="group" aria-labelledby="lblC"><button type="button" data-c="All">All</button><button type="button" data-c="Online">Online</button><button type="button" data-c="Partner">Partner</button><button type="button" data-c="Store">Store</button></div></div>
+<div class="active" id="active" aria-live="polite"></div>
+</div>
+</header>
+<main id="main">
+<div class="phead">
+<h1 id="headline"></h1>
+<div class="status" id="status"></div>
+<p class="note" id="note" hidden></p>
+<p class="lede" id="insight"></p>
+<button type="button" class="back" id="back" hidden>← Back to lowest-performing region</button>
+</div>
+<section class="card state" id="state" aria-live="polite" aria-busy="true"><h2 id="stateT">Loading data…</h2><p id="stateP">Preparing the regional figures.</p><div id="stateSk"><div class="sk" style="width:62%"></div><div class="sk" style="width:88%"></div><div class="sk" style="width:41%"></div></div><button type="button" class="back" id="retry" hidden>Try again</button></section>
+<section class="card empty" id="empty" hidden><h2 id="emptyT"></h2><p id="emptyP"></p><button type="button" class="back" id="emptyReset">Reset filters</button></section>
+<div id="content" hidden>
+<p class="kcap sr" id="kcap"></p>
+<section class="kpis" id="kpis" aria-label="Key metrics: select one to rank the regions by it"></section>
+<section class="card main" id="rkCard">
+<div class="ch"><div><h2 id="rkTitle"></h2><p class="hint" id="rkHint2"></p></div><div class="cmpbar"><span>Compare with</span><div class="seg sm" id="segCmp" role="group" aria-label="Comparison"><button type="button" data-v="off">Off</button><button type="button" data-v="prev">Previous period</button></div></div>
+</div>
+<p class="cmpnote" id="cmpNote" hidden></p>
+<div id="rank"></div>
+<div class="gap" id="gap"></div>
+<a class="golink" id="toA" href="#v=a" data-go="a"></a>
+</section>
+<section class="card wide dcs" id="decision" aria-labelledby="decT">
+<span class="dtag">Recommendation</span>
+<h2 id="decT">Review Northeast first, focused on Store and Online</h2>
+<p class="dsub">Northeast had the largest and most recent drop, so it goes first; Midwest (lowest over Jan–Sep) stays the alternative. Causes are hypotheses, not proven.</p>
+<div class="dtw"><table>
+<thead><tr><th>#</th><th>Observation</th><th>Action</th><th>Priority · confidence</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><b>Company net revenue −8.7%</b> Q2→Q3 ($97,534 → $89,057), but +2.7% vs Q1</td><td>No company-wide intervention; monitor net revenue per day weekly</td><td class="pr">3 · medium</td><td><a href="#p=7-9&amp;cmp=prev">Overview Q3 vs Q2</a></td></tr>
+<tr><td>2</td><td><b>Northeast −37.8%</b> ($30,294 → $18,852): Store −64.9%, Online −58.5%, Partner +$4,444</td><td>Run the Q4 operations review in Northeast first, scoped to Store and Online</td><td class="pr">1 · high on drop, low on cause</td><td><a href="#v=a&amp;p=7-9&amp;ar=Northeast">Revenue drivers</a></td></tr>
+<tr><td>3</td><td><b>Fewer orders and customers, not smaller orders</b>: completed orders 57 → 36, customers 49 → 30, avg order $531 → $524</td><td>Check the 40 lapsed customers (23 ordered in another region) and the 7 cancellations</td><td class="pr">2 · medium</td><td><a href="#v=c&amp;p=7-9&amp;ar=Northeast">Who is ordering?</a> · <a href="#v=d&amp;p=7-9&amp;ar=Northeast&amp;st=Cancelled">7 cancelled orders</a></td></tr>
+</tbody>
+</table></div>
+<p class="dfoot"><b>First step:</b> owner Northeast regional sales ops manager; success = Northeast Store + Online completed orders per week back to ≥ 2.5 (Q2: 3.4, Q3: 1.6; target is an assumption); guardrails: Partner orders and cancellation rate do not worsen, Midwest tracked weekly. <b>Data trust:</b> 8.3% of orders carry a quality flag – see the <a href="/about.html">data-quality dashboard</a>.</p>
+</section>
+<h2 id="toolsH">AI and automation</h2>
+<div class="grid">
+<section class="card">
+<div class="ch"><div><h2 id="trTitle"></h2><p class="hint" id="trHint">Hover or tap a month for values</p></div>
+<div class="lg"><span><i style="border-color:var(--gold)"></i><span id="lgFocus"></span></span><span><i class="dsh" style="border-color:var(--slate2)"></i><span id="lgOther"></span></span></div></div>
+<div class="chartwrap"><svg id="trend" viewBox="0 0 1060 250" role="img" aria-label="Monthly trend, focus region vs other regions"></svg><div class="tip" id="tip"></div></div>
+<details class="tbl"><summary>Show chart data as a table</summary><div class="tw" id="trendTbl"></div></details>
+<a class="golink" id="toB" href="#v=b" data-go="b"></a>
+</section>
+<section class="card">
+<div class="ch">
+<div><h2>Orders vs. average order value</h2><p class="hint">Hover or tap a bubble for values · click to focus a region</p></div>
+</div>
+<div class="chartwrap"><svg id="bubble" viewBox="0 0 640 360" role="img" aria-label="Bubble chart: average order value (x) vs number of orders (y), bubble area = net revenue"></svg><div class="tip" id="btip"></div></div>
+<div class="cap"><span><i style="background:var(--gold)"></i><span id="capFocus"></span></span><span><i style="background:var(--slate)"></i>Other regions</span><span>Bubble area = net revenue</span><span id="capMiss"></span></div>
+<details class="tbl"><summary>Show chart data as a table</summary><div class="tw" id="bubbleTbl"></div></details>
+</section>
+</div>
+</div>
+<div id="viewA" hidden>
+<div class="acontrols">
+<div class="ctl"><span>Region</span><div class="seg sm" id="aReg" role="group" aria-label="Region"></div></div>
+<div class="ctl"><span>Metric</span><div class="seg sm" id="aK" role="group" aria-label="Metric"></div></div>
+<div class="ctl"><span>Split by</span><div class="seg sm" id="aSplit" role="group" aria-label="Split by"><button type="button" data-v="channel">Channel</button><button type="button" data-v="segment">Customer segment</button></div></div>
+</div>
+<section class="kstrip" id="aKpis" aria-label="Key figures"></section>
+<section class="card viz"><div class="ch"><div><h2 id="aChartT"></h2><p class="hint" id="aChartH"></p></div></div>
+<div class="vgrid"><div class="vchart" id="aChart"></div><aside class="vpanel" id="aSel" aria-live="polite"></aside></div></section>
+<section class="card"><div class="ch"><div><h2 id="aTitle"></h2><p class="hint" id="aHint"></p></div></div>
+<div class="atw"><table class="atbl" id="aTbl"></table></div>
+<p class="recon" id="aRecon"></p><details class="more"><summary>Notes and definitions</summary><div class="anotes" id="aNotes"></div></details></section>
+<section class="card"><h2 id="aCtxT">Same split in every region</h2><p class="hint" id="aCtxH"></p><div class="atw"><table class="atbl ctab" id="aCtx"></table></div></section>
+</div>
+<div id="viewB" hidden>
+<div class="acontrols">
+<div class="ctl"><span>Region</span><div class="seg sm" id="bReg" role="group" aria-label="Region"></div></div>
+<div class="ctl"><span>Chart metric</span><div class="seg sm" id="bK" role="group" aria-label="Chart metric"></div></div>
+</div>
+<section class="card"><h2 id="bTitle"></h2><p class="hint" id="bHint"></p>
+<div class="bchart"><svg id="bSvg" viewBox="0 0 1060 280" role="img"></svg></div>
+<div class="blg" id="bLg"></div>
+<div class="ctl mseg"><span>Select a month</span><div class="seg sm" id="bMon" role="group" aria-label="Select a month"></div></div>
+<details class="tbl"><summary>Show chart data as a table</summary><div class="tw" id="bTbl"></div></details></section>
+<section class="card" id="bSel" aria-live="polite"></section>
+<section class="card"><h2 id="bDecT">What changed</h2><p class="hint" id="bDecH"></p>
+<div class="atw"><table class="atbl" id="bPop"></table></div>
+<div id="bDec"></div><p class="recon" id="bRecon"></p></section>
+<section class="card"><h2>Testing one explanation</h2><p class="hint">What the data shows, what it might mean, what speaks against it, and what is still missing</p>
+<div class="ann" id="bAnn"></div>
+<div class="atw"><table class="atbl" id="bCh"></table></div><div class="anotes" id="bChN"></div></section>
+<a class="golink" href="#" data-go="o">← Back to overview</a> <a class="golink" href="#v=a" data-go="a">Revenue drivers →</a> <a class="golink" href="#v=c" data-go="c">Who is ordering? →</a>
+</div>
+<div id="viewC" hidden>
+<div class="acontrols">
+<div class="ctl"><span>Region</span><div class="seg sm" id="cReg" role="group" aria-label="Region"></div></div>
+</div>
+<section class="card"><h2 id="cTitle"></h2><p class="hint" id="cHint"></p>
+<div class="bchart"><svg id="cSvg" viewBox="0 0 1060 270" role="img"></svg></div>
+<div class="blg" id="cLg"></div>
+<details class="tbl"><summary>Show chart data as a table</summary><div class="tw" id="cTbl"></div></details>
+<div class="detail"><a class="golink opn" id="cOpen" href="#v=d&amp;from=c" data-go="d"></a></div></section>
+<section class="card"><h2 id="cDecT"></h2><p class="hint">Completed orders = customers × orders per customer · same definitions as the other screens</p>
+<div id="cDec"></div><p class="recon" id="cRecon"></p></section>
+<section class="card" id="cFlowCard"><h2 id="cFlowT"></h2><p class="hint">Each customer counted once per period</p>
+<div class="sgrid cflow" id="cFlow"></div><p class="recon" id="cFlowR"></p>
+<div class="atw"><table class="atbl" id="cReg2"></table></div></section>
+<section class="card" id="cAnnCard"><h2>Testing one explanation</h2><p class="hint">What the data shows, what it might mean, what speaks against it, and what is still missing</p>
+<div class="ann" id="cAnn"></div></section>
+<a class="golink" href="#" data-go="o">← Back to overview</a> <a class="golink" href="#v=b" data-go="b">← Decline analysis</a>
+</div>
+<div id="viewD" hidden>
+<p class="fnote" id="dNote"></p>
+<div class="acontrols">
+<div class="ctl"><span>Region</span><div class="seg sm" id="dReg" role="group" aria-label="Region"></div></div>
+</div>
+<section class="card state" id="dState" hidden aria-live="polite"><h2 id="dStateT"></h2><p id="dStateP"></p><div id="dSk"><div class="sk" style="width:70%"></div><div class="sk" style="width:90%"></div><div class="sk" style="width:52%"></div></div><button type="button" class="back" id="dRetry" hidden>Try again</button></section>
+<div id="dBody">
+<section class="card"><div class="ch"><div><h2 id="dSumT"></h2><p class="hint" id="dSumH"></p></div><a class="back" id="dBack" href="#" style="margin-top:0"></a></div>
+<div class="sgrid" id="dSum"></div><p class="recon" id="dRecon"></p></section>
+<div class="dgrid">
+<section class="card" id="dList"><h2>Orders</h2>
+<div class="dctl">
+<label class="ctl"><span>Search</span><input class="dq" id="dQ" type="search" placeholder="Order, customer or product ID" autocomplete="off" spellcheck="false" aria-describedby="dCount"></label>
+<div class="ctl" id="dStCtl"><span>Status</span><div class="seg sm" id="dSt" role="group" aria-label="Status"><button type="button" data-v="All">All</button><button type="button" data-v="Completed">Completed</button><button type="button" data-v="Cancelled">Cancelled</button></div></div>
+<label class="ctl msel"><span>Sort</span><select id="dSort"><option value="date">Payment date, oldest first</option><option value="date_d">Payment date, newest first</option><option value="nr_d">Net revenue, highest first</option><option value="nr">Net revenue, lowest first</option><option value="id">Order ID</option></select></label>
+</div>
+<p class="dcount" id="dCount" aria-live="polite"></p>
+<div class="atw" id="dTw"><table class="atbl dtbl" id="dTbl"></table></div>
+<div id="dNo" hidden></div>
+<nav class="dpg" id="dPg" aria-label="Result pages" hidden></nav>
+</section>
+<section class="card dpanel" id="dPanel" tabindex="-1" role="dialog" aria-label="Order record"></section><div class="scrim" id="dScrim"></div>
+</div>
+</div>
+<a class="golink" href="#" data-go="o">← Back to overview</a> <a class="golink" id="dBack2" href="#"></a>
+</div>
+</main>
+</div>
+<script src="data.js?v=e99f6228"></script>
+<script src="viewa.js?v=r2"></script>
+<script src="viewb.js?v=live"></script>
+<script src="viewc.js?v=live"></script>
+<script src="viewd.js?v=live"></script>
+<script src="app.js?v=r2"></script>
+</body>
+</html>

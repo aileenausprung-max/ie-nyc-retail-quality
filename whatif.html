@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What-if: Northeast review – Regional Revenue Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--obs:#475467;--obs-bg:#f1f2f4;--scn:#1d4ed8;--scn-bg:#eef2ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+.top{border-bottom:1px solid var(--line)}
+.top .in{max-width:1120px;margin:0 auto;padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.top b{font-weight:600}
+.top a{color:var(--muted);text-decoration:none;font-size:13px;margin-left:16px}.top a:hover{color:var(--ink)}
+main{max-width:1240px;padding:26px 32px 64px}
+.eyebrow{font-size:13px;font-weight:500;color:var(--ink2)}
+h1{font-weight:600;font-size:40px;letter-spacing:-.025em;line-height:1.12;margin-top:6px}
+.lede{color:var(--muted);margin-top:12px;max-width:820px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+.tag.obs{background:var(--obs-bg);color:var(--obs);border:1px solid rgba(71,84,103,.35)}
+.tag.scn{background:var(--scn-bg);color:var(--scn);border:1px solid rgba(29,78,216,.4)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;min-width:0}
+.card.obsc{border-color:rgba(71,84,103,.3)}.card.scnc{border-color:rgba(29,78,216,.35)}
+.card h2{font-weight:400;font-size:21px;margin:8px 0 4px}
+.hint{font-size:12.5px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin-top:12px}
+th,td{padding:8px 8px;border-top:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:11.5px;color:var(--muted);font-weight:500;border-top:0}
+.ctl{display:grid;grid-template-columns:1fr 120px;gap:6px 14px;align-items:center;margin-top:14px}
+.ctl label{font-size:13.5px;color:var(--ink2)}
+.ctl label small{display:block;color:var(--muted);font-size:12px}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--gold)}
+.ctl input[type=number]{width:120px;background:var(--card);border:1px solid rgba(17,24,39,.18);border-radius:10px;padding:6px 10px;color:var(--ink);font:inherit;font-size:14px;text-align:right}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{font:inherit;font-size:13px;color:var(--ink);background:none;border:1px solid rgba(17,24,39,.22);border-radius:999px;padding:7px 14px;cursor:pointer}
+.btn:hover{background:rgba(17,24,39,.06)}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ob{background:var(--scn-bg);border:1px dashed rgba(29,78,216,.45);border-radius:14px;padding:12px 14px}
+.ob .l{font-size:12px;font-weight:500;color:var(--scn)}
+.ob .v{font-size:26px;margin-top:4px}
+.ob .d{font-size:12px;color:var(--ink2);margin-top:2px}
+.formula{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:rgba(17,24,39,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;line-height:1.7;color:var(--ink2);white-space:pre-wrap}
+.wide{margin-top:14px}
+.sens td.hl{background:var(--scn-bg);color:var(--ink);font-weight:600}
+.tor{margin-top:12px;display:grid;gap:8px}
+.trow{display:grid;grid-template-columns:230px 1fr 190px;gap:12px;align-items:center;font-size:13px}
+.tbar{position:relative;height:14px;background:rgba(17,24,39,.04);border-radius:4px}
+.tbar i{position:absolute;top:0;height:14px;background:var(--gold);opacity:.75;border-radius:3px}
+.tbar b{position:absolute;top:-3px;width:2px;height:20px;background:var(--ink)}
+.trow .r{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+ul{margin:10px 0 0 18px;color:var(--ink2);font-size:13.5px}li+li{margin-top:6px}
+.warn{margin-top:14px;font-size:12.5px;color:#8a5a12;border-left:2px solid var(--gold);padding-left:10px}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.out{grid-template-columns:1fr}.trow{grid-template-columns:1fr;gap:4px}.trow .r{text-align:left}h1{font-size:32px}}
+</style>
+<link rel="stylesheet" href="ui.css?v=r2">
+<style>.card{overflow-x:auto}.ctl{display:grid!important;grid-template-columns:1fr 120px;gap:6px 14px;align-items:center;margin-top:14px;flex-direction:initial}.ctl input[type=number]{background:#fff;border:1px solid var(--line)}.card h2{font-size:18px;font-weight:600}.ob .v{font-size:26px;font-weight:600;letter-spacing:-.02em}.ob{border-radius:8px}.btn{border-radius:8px!important}.grid{margin-top:16px}h1{font-size:40px}@media (max-width:640px){h1{font-size:28px!important}main{padding:18px 16px 48px}}</style>
+</head>
+<body data-view="w">
+<aside class="side" aria-label="Main navigation">
+<a class="brand" href="/"><span class="mk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6"/></svg></span><span><b>Regional Revenue</b><small>Sales Operations · 2026</small></span></a>
+<nav class="tabs" aria-label="Views">
+<span class="grp">Analysis</span>
+<a href="/" id="tabO"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><em>Overview</em></a>
+<a href="/#v=a&p=7-9&ar=Northeast" id="tabA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 8h7M12 16h7"/></svg><em>Revenue drivers</em></a>
+<a href="/#v=b&p=7-9&ar=Northeast" id="tabB"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6 6 4-4 8 8M21 11v6h-6"/></svg><em>Decline analysis</em></a>
+<a href="/#v=c&p=7-9&ar=Northeast" id="tabC"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.5 3.2-5.5 6.5-5.5s5.9 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c-.4-2.6-1.8-4.3-3.8-5"/></svg><em>Who is ordering?</em></a>
+<a href="/#v=d&p=7-9&ar=Northeast" id="tabD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><em>Order detail</em></a>
+<span class="grp">Quality &amp; planning</span>
+<a href="/about.html" id="tabQ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 7.9-7.5 9.5-4.3-1.6-7.5-4.9-7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><em>Data quality</em></a>
+<a href="/whatif.html" id="tabW" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V14M4 10V4M12 20v-8M12 8V4M20 20v-4M20 12V4M2 14h4M10 8h4M18 16h4"/></svg><em>What-if</em></a>
+</nav>
+<p class="sidefoot"><i></i>Synthetic data<br><span>1 Jan – 27 Sep 2026 · 600 orders</span></p>
+</aside>
+<div class="shell">
+<header class="topbar"><nav class="crumb" aria-label="Breadcrumb"><a href="/">Overview</a><span class="sep">/</span><span aria-current="page">What-if</span></nav></header>
+<main>
+<p class="eyebrow">What-if · first recommendation · scenario, not a forecast</p>
+<h1>If the Northeast review restores Store + Online orders, what could it be worth?</h1>
+<p class="lede">Grey = <b>observed</b> in GOLD (synthetic data, fixed snapshot through 27 Sep 2026). Blue dashed = <b>projected scenario</b> from the assumptions you set. Nothing blue has happened; it only shows what the assumptions imply. Change a value or share the link – the URL keeps your assumptions.</p>
+<div class="grid">
+<section class="card obsc">
+<span class="tag obs">Observed · GOLD</span>
+<h2>Baseline: Northeast, Store + Online</h2>
+<p class="hint">gold.fct_orders · region Northeast · channel Store or Online · completed = not cancelled · net revenue = captured − refunds</p>
+<table>
+<thead><tr><th>Quarter</th><th>Days</th><th>Completed orders</th><th>Per week</th><th>Net revenue</th><th>Per completed order</th></tr></thead>
+<tbody>
+<tr><td>Q2 (Apr–Jun)</td><td>91</td><td>44</td><td id="q2w"></td><td>$25,720.40</td><td id="q2a"></td></tr>
+<tr><td>Q3 (Jul–27 Sep)</td><td>89</td><td>20</td><td id="q3w"></td><td>$9,834.45</td><td id="q3a"></td></tr>
+</tbody>
+</table>
+<p class="hint" style="margin-top:10px">Context (observed): Northeast Partner rose from 13 to 16 completed orders, Q2 → Q3. Small numbers: 20 orders in Q3.</p>
+</section>
+<section class="card scnc">
+<span class="tag scn">Assumptions · editable</span>
+<h2>Your assumptions</h2>
+<div class="ctl">
+<label for="rec">Recovery of the Q2–Q3 gap<small>0% = stays at Q3 pace · 100% = back to Q2 pace</small></label><input type="number" id="recN" min="0" max="100" step="5">
+<input type="range" id="rec" min="0" max="100" step="5" aria-label="Recovery percent">
+<label for="aov">Net revenue per completed order ($)<small>Q3 observed $491.72 · Q2 observed $584.55</small></label><input type="number" id="aovN" min="300" max="700" step="1">
+<input type="range" id="aov" min="300" max="700" step="1" aria-label="Net revenue per completed order">
+<label for="shift">Share of recovered orders taken from Partner<small>shifted, not new – does not add revenue</small></label><input type="number" id="shiftN" min="0" max="100" step="5">
+<input type="range" id="shift" min="0" max="100" step="5" aria-label="Shift from Partner percent">
+<label for="cost">One-off review cost ($)<small>unknown – set your own estimate</small></label><input type="number" id="costN" min="0" max="20000" step="250">
+<input type="range" id="cost" min="0" max="20000" step="250" aria-label="Review cost">
+<label for="wk">Weeks measured<small>the 8-week test in the action plan, or a 13-week quarter</small></label><input type="number" id="wkN" min="4" max="13" step="1">
+<input type="range" id="wk" min="4" max="13" step="1" aria-label="Weeks">
+</div>
+<div class="btns"><button class="btn" id="reset" type="button">Reset to default</button><button class="btn" id="copy" type="button">Copy scenario link</button></div>
+</section>
+</div>
+<section class="card scnc wide">
+<span class="tag scn">Projected scenario · not observed</span>
+<h2>Scenario result</h2>
+<div class="out">
+<div class="ob"><div class="l">Completed orders / week</div><div class="v" id="oW"></div><div class="d" id="oWd"></div></div>
+<div class="ob"><div class="l">Extra completed orders</div><div class="v" id="oO"></div><div class="d" id="oOd"></div></div>
+<div class="ob"><div class="l">Extra net revenue, after shift and cost</div><div class="v" id="oR"></div><div class="d" id="oRd"></div></div>
+</div>
+<div class="formula" id="formula"></div>
+<p class="warn">Success test from the action plan: completed Store + Online orders ≥ 2.5 per week. <span id="pass"></span></p>
+</section>
+<section class="card scnc wide">
+<span class="tag scn">Sensitivity · projected</span>
+<h2>Extra net revenue by recovery and revenue per order</h2>
+<p class="hint">Other assumptions as set above · highlighted cell = current setting (rounded to the nearest column/row)</p>
+<div style="overflow-x:auto"><table class="sens" id="sens"></table></div>
+<h2 style="margin-top:22px">Which assumption moves the result most?</h2>
+<p class="hint">Each bar varies one assumption across its plausible range while the others stay as set · black line = current result</p>
+<div class="tor" id="tor"></div>
+</section>
+<section class="card wide">
+<h2>Before acting: evidence we still need</h2>
+<ul>
+<li><b>Cause:</b> the review must find an operational reason in Store/Online (staffing, stock, checkout, fulfilment). The scenario assumes recovery is possible; the data does not show why orders fell.</li>
+<li><b>Demand shift:</b> 23 of 40 lapsed Northeast customers ordered in other regions in Q3. If most of the lost revenue simply moved, recovering it in Northeast adds little for the company – raise the "taken from Partner" share or treat the result as a transfer.</li>
+<li><b>Real Oct–Dec data:</b> compare actual weekly Store + Online orders with the 1.6/week Q3 baseline before and after the fixes; only that is observed impact.</li>
+<li><b>Cost:</b> a real estimate of the review and fix cost replaces the editable placeholder.</li>
+<li><b>Sample size:</b> 20 Q3 orders – a few orders more or less change the weekly rate noticeably.</li>
+</ul>
+</section>
+</main>
+</div>
+<script>
+(function(){
+var OBS={q2:{days:91,orders:44,net:25720.40},q3:{days:89,orders:20,net:9834.45}};
+var q2w=OBS.q2.orders/(OBS.q2.days/7), q3w=OBS.q3.orders/(OBS.q3.days/7);
+var q2a=OBS.q2.net/OBS.q2.orders, q3a=OBS.q3.net/OBS.q3.orders;
+var DEF={rec:50,aov:Math.round(q3a),shift:0,cost:0,wk:8};
+var RANGE={rec:[25,100],aov:[492,585],shift:[0,50],cost:[0,5000],wk:[8,13]};
+var $=function(id){return document.getElementById(id)};
+var usd=function(n){var s=n<0?'−':'';return s+'$'+Math.abs(n).toLocaleString('en-US',{maximumFractionDigits:0})};
+var f2=function(n){return n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+$('q2w').textContent=q2w.toFixed(2);$('q3w').textContent=q3w.toFixed(2);
+$('q2a').textContent='$'+f2(q2a);$('q3a').textContent='$'+f2(q3a);
+var keys=['rec','aov','shift','cost','wk'];var S={};
+var p=new URLSearchParams(location.search);
+keys.forEach(function(k){var v=parseFloat(p.get(k));S[k]=isFinite(v)?v:DEF[k];});
+function calc(s){var w=q3w+(s.rec/100)*(q2w-q3w);var extraW=w-q3w;var extraO=extraW*s.wk;var newO=extraO*(1-s.shift/100);var rev=newO*s.aov-s.cost;return{w:w,extraO:extraO,newO:newO,rev:rev};}
+function sync(){keys.forEach(function(k){$(k).value=S[k];$(k+'N').value=S[k];});}
+function render(){
+var r=calc(S);
+$('oW').textContent=r.w.toFixed(2);$('oWd').textContent='vs observed '+q3w.toFixed(2)+' (Q3) and '+q2w.toFixed(2)+' (Q2)';
+$('oO').textContent='+'+r.extraO.toFixed(1);$('oOd').textContent='over '+S.wk+' weeks · '+r.newO.toFixed(1)+' are new (not taken from Partner)';
+$('oR').textContent=usd(r.rev);$('oRd').textContent='over '+S.wk+' weeks · scenario, not observed';
+$('formula').textContent=
+'orders/week   = Q3 pace + recovery × (Q2 pace − Q3 pace)\n'+
+'              = '+q3w.toFixed(3)+' + '+(S.rec/100).toFixed(2)+' × ('+q2w.toFixed(3)+' − '+q3w.toFixed(3)+') = '+r.w.toFixed(3)+'\n'+
+'extra orders  = (orders/week − Q3 pace) × weeks = '+(r.w-q3w).toFixed(3)+' × '+S.wk+' = '+r.extraO.toFixed(2)+'\n'+
+'new orders    = extra orders × (1 − shift from Partner) = '+r.extraO.toFixed(2)+' × '+(1-S.shift/100).toFixed(2)+' = '+r.newO.toFixed(2)+'\n'+
+'extra revenue = new orders × revenue per order − review cost = '+r.newO.toFixed(2)+' × $'+S.aov+' − $'+S.cost+' = '+usd(r.rev)+'\n'+
+'Q3 pace = 20 / (89/7) · Q2 pace = 44 / (91/7) — observed in GOLD';
+$('pass').textContent=r.w>=2.5?('This scenario would meet it ('+r.w.toFixed(2)+'/week); recovery needs to be at least '+Math.ceil(((2.5-q3w)/(q2w-q3w))*100)+'%.'):('This scenario would not meet it ('+r.w.toFixed(2)+'/week); recovery needs to be at least '+Math.ceil(((2.5-q3w)/(q2w-q3w))*100)+'%.');
+// sensitivity grid
+var recs=[0,25,50,75,100], aovs=[Math.round(q3a),Math.round((q3a+q2a)/2),Math.round(q2a)];
+var nr=recs.reduce(function(a,b){return Math.abs(b-S.rec)<Math.abs(a-S.rec)?b:a}), na=aovs.reduce(function(a,b){return Math.abs(b-S.aov)<Math.abs(a-S.aov)?b:a});
+var h='<thead><tr><th>Recovery of gap</th>'+aovs.map(function(a,i){return '<th>$'+a+' per order'+(i==0?' (Q3)':i==2?' (Q2)':' (mid)')+'</th>'}).join('')+'</tr></thead><tbody>';
+recs.forEach(function(rc){h+='<tr><td>'+rc+'% → '+calc({rec:rc,aov:0,shift:0,cost:0,wk:1}).w.toFixed(2)+'/week</td>'+aovs.map(function(a){var v=calc({rec:rc,aov:a,shift:S.shift,cost:S.cost,wk:S.wk}).rev;return '<td class="'+(rc===nr&&a===na?'hl':'')+'">'+usd(v)+'</td>'}).join('')+'</tr>'});
+$('sens').innerHTML=h+'</tbody>';
+// tornado
+var base=r.rev,rows=[],lab={rec:'Recovery of gap',aov:'Revenue per order',shift:'Shift from Partner',cost:'Review cost',wk:'Weeks measured'},unit={rec:'%',aov:'$',shift:'%',cost:'$',wk:' wk'};
+keys.forEach(function(k){var lo=Object.assign({},S),hi=Object.assign({},S);lo[k]=RANGE[k][0];hi[k]=RANGE[k][1];var a=calc(lo).rev,b=calc(hi).rev;rows.push({k:k,a:a,b:b,span:Math.abs(b-a)});});
+rows.sort(function(x,y){return y.span-x.span});
+var mn=Math.min.apply(null,rows.map(function(x){return Math.min(x.a,x.b)}).concat([base,0])),mx=Math.max.apply(null,rows.map(function(x){return Math.max(x.a,x.b)}).concat([base]));
+var sc=function(v){return (v-mn)/((mx-mn)||1)*100};
+$('tor').innerHTML=rows.map(function(x){var l=Math.min(x.a,x.b),hh=Math.max(x.a,x.b);var fmt=function(v){return unit[x.k]=='$'?'$'+v:v+unit[x.k]};return '<div class="trow"><span>'+lab[x.k]+' <span class="hint">('+fmt(RANGE[x.k][0])+' – '+fmt(RANGE[x.k][1])+')</span></span><span class="tbar"><i style="left:'+sc(l)+'%;width:'+Math.max(1,sc(hh)-sc(l))+'%"></i><b style="left:'+sc(base)+'%"></b></span><span class="r">'+usd(x.a)+' → '+usd(x.b)+'</span></div>'}).join('');
+var q=new URLSearchParams();keys.forEach(function(k){if(S[k]!==DEF[k])q.set(k,S[k])});var u=location.pathname+(q.toString()?'?'+q:'');history.replaceState(null,'',u);
+}
+keys.forEach(function(k){['', 'N'].forEach(function(sfx){$(k+sfx).addEventListener('input',function(e){var v=parseFloat(e.target.value);if(!isFinite(v))return;var el=$(k);v=Math.min(parseFloat(el.max),Math.max(parseFloat(el.min),v));S[k]=v;if(sfx==='')$(k+'N').value=v;else $(k).value=v;render();});});});
+$('reset').addEventListener('click',function(){keys.forEach(function(k){S[k]=DEF[k]});sync();render();});
+$('copy').addEventListener('click',function(){try{navigator.clipboard.writeText(location.href);$('copy').textContent='Link copied'}catch(e){$('copy').textContent='Copy the address bar'}setTimeout(function(){$('copy').textContent='Copy scenario link'},1800)});
+sync();render();
+})();
+</script>
+</body>
+</html>
